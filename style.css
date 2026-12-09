@@ -41,14 +41,41 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 40px);
 }
+/* background image */
+body::before {
+  content: "";
+  position: fixed;                
+  inset: 0;                        
+  z-index: -1;                      
+  background: url("images/background.jpg") center / cover no-repeat;
+  opacity: 0.15;                  
+}
 
 /* NAVBAR  */
 .nav {
+  position:relative;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   padding: 24px 0;
   gap: 12px;
+}
+
+.nav::after {
+  content: "";                      
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;                       
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 15%,
+    var(--muted) 50%,               
+    var(--line) 85%,
+    transparent
+  );
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
 .brand svg { width: 28px; height: 28px; }
