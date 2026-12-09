@@ -1,55 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AsisTime – Live Digital Clock</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="container">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AsisTime – Live Digital Clock</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- NAVBAR-->
+      <header class="nav">
+        <div class="brand">
+          <svg
+            viewBox="0 0 28 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="14" cy="14" r="12" />
+            <path d="M14 7v7l4 3" />
+          </svg>
+          AsisTime
+        </div>
 
-    <!-- NAVBAR-->
-    <header class="nav">
-      <div class="brand">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="14" cy="14" r="12"/>
-          <path d="M14 7v7l4 3"/>
-        </svg>
-        AsisTime
-      </div>
+        <button
+          class="theme-btn"
+          id="themeBtn"
+          type="button"
+          aria-label="Toggle light or dark theme"
+        ></button>
+      </header>
 
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme"></button>
-    </header>
+      <!--HERO -->
+      <main class="clock-wrap">
+        <p class="eyebrow">Live Digital Clock</p>
+        <h2 class="tagline">Time, always in sync, ticking every second.</h2>
 
-    <!--HERO -->
-    <main class="clock-wrap">
-      <h1 class="clock" id="clock" aria-live="off">
-        <span id="time">00:00:00</span><span class="ampm" id="ampm"></span>
-      </h1>
-    </main>
+        <div class="clock-box">
+          <h1 class="clock" id="clock" aria-live="off">
+            <span id="time">00:00:00</span><span class="ampm" id="ampm"></span>
+          </h1>
+        </div>
+      </main>
 
-   
-    <section class="meta">
-      <div class="label">Current</div>
+      <!-- meta -->
+      <section class="meta">
+        <div class="date" id="date">Loading…</div>
 
-      <div class="info">
-        <div id="sun">Sun ☀️ : --:-- - --:--</div>
-        <div class="sub" id="date">Wed, Jan 1</div>
-      </div>
-
-      <div class="toggle-cell">
         <div class="segmented" role="group" aria-label="Time format">
           <button type="button" data-format="12">12h</button>
           <button type="button" data-format="24" class="active">24h</button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- The world time-zone section will go here later. -->
+    
+    </div>
 
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

@@ -1,10 +1,6 @@
 console.log("script is running");
 
-/* CONFIG */
-const CONFIG = {
-  sunrise: "06:25",   
-  sunset: "18:30",
-};
+
 
 const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -16,10 +12,9 @@ let format = "24";
 const timeEl  = document.getElementById("time");
 const ampmEl  = document.getElementById("ampm");
 const dateEl  = document.getElementById("date");
-const sunEl   = document.getElementById("sun");
 const buttons = document.querySelectorAll(".segmented button");
 const themeBtn = document.getElementById("themeBtn");
-const root = document.documentElement;   // the <html> element
+const root = document.documentElement;   
 
 /*HELPERS*/
 const pad = (n) => String(n).padStart(2, "0");
@@ -49,7 +44,6 @@ function updateClock() {
   dateEl.textContent =
     `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()} ${now.getFullYear()}`;
 
-  sunEl.textContent = `Sun ☀️ : ${CONFIG.sunrise} - ${CONFIG.sunset} (${daylightLength()})`;
 }
 
 /*  12h / 24h TOGGLE  */

@@ -1,30 +1,44 @@
-/* ========== 1. DESIGN TOKENS ========== */
 :root {
-  --bg: #f6f6f4;
-  --surface: #ecece9;
-  --text: #0f0f0f;
-  --muted: #8a8a86;
-  --line: #dcdcd8;
-  --btn-bg: #0f0f0f;
-  --btn-text: #f6f6f4;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--bg: #0e1116;         
+--surface: #1a1f27;     
+--text: #f4f1ea;     
+--muted: #9aa3b2;       
+--line: #2a313c;
+--accent: #f5b84b;     
+--btn-bg: #f5b84b;     
+--btn-text: #1a1206;   
 }
 
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121211; --surface: #1d1d1b; --text: #f2f2ef;
-    --muted: #8f8f8a; --line: #2c2c29; --btn-bg: #f2f2ef; --btn-text: #121211;
+    --bg: #121211;
+    --surface: #1d1d1b;
+    --text: #f2f2ef;
+    --muted: #8f8f8a;
+    --line: #2c2c29;
+    --accent: #818cf8;
+    --btn-bg: #818cf8;
+    --btn-text: #0b0d1a;
   }
 }
 /*  chosen with the toggle button */
 :root[data-theme="dark"] {
-  --bg: #121211; --surface: #1d1d1b; --text: #f2f2ef;
-  --muted: #8f8f8a; --line: #2c2c29; --btn-bg: #f2f2ef; --btn-text: #121211;
+  --bg: #121211;
+  --surface: #1d1d1b;
+  --text: #f2f2ef;
+  --muted: #8f8f8a;
+  --line: #2c2c29;
+  --btn-bg: #f2f2ef;
+  --btn-text: #121211;
 }
 
 /* BASE*/
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -34,7 +48,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
 
 .container {
   max-width: 1280px;
@@ -44,16 +64,23 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* background image */
 body::before {
   content: "";
-  position: fixed;                
-  inset: 0;                        
-  z-index: -1;                      
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background: url("images/background.jpg") center / cover no-repeat;
-  opacity: 0.15;                  
+  opacity: 0.15;
+}
+
+/* Dimmer background image in dark mode */
+:root[data-theme="dark"] body::before { opacity: 0.12; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before { opacity: 0.12; }
 }
 
 /* NAVBAR  */
 .nav {
-  position:relative;
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -62,23 +89,32 @@ body::before {
 }
 
 .nav::after {
-  content: "";                      
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;                       
-  height: 1px;
+  bottom: 0;
+  height: 2px;                          
+  border-radius: 2px;
   background: linear-gradient(
     90deg,
     transparent,
-    var(--line) 15%,
-    var(--muted) 50%,               
-    var(--line) 85%,
+    var(--accent) 20%,                
+    var(--accent) 80%,
     transparent
   );
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
-.brand svg { width: 28px; height: 28px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.brand svg {
+  width: 28px;
+  height: 28px;
+}
 
 .theme-btn {
   background: var(--surface);
@@ -87,21 +123,53 @@ body::before {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
-  transition: opacity .2s;
+  transition: opacity 0.2s;
 }
-.theme-btn:hover { opacity: .8; }
+.theme-btn:hover {
+  opacity: 0.8;
+}
 
 /*  HERO */
-.clock-wrap { text-align: center; padding: clamp(24px, 6vw, 64px) 0 clamp(16px, 3vw, 32px); }
+.clock-wrap {
+  text-align: center;
+  padding: clamp(24px, 6vw, 64px) 0 clamp(16px, 3vw, 32px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* heading */
+.tagline {
+  margin: 0 0 clamp(8px, 2vw, 24px);
+  font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
 
 .clock {
   margin: 0;
   font-weight: 600;
-  font-size: clamp(3rem, 15.5vw, 12.5rem);
+  font-size: clamp(3rem, 13vw, 11rem);
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Bordered box around the clock */
+.clock-box {
+  display: inline-block;              
+  max-width: 100%;
+  padding: clamp(16px, 3vw, 40px) clamp(14px, 3vw, 48px);   
+  border: 2px solid var(--accent);   
+  border-radius: 28px;                
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
 .ampm {
@@ -114,36 +182,52 @@ body::before {
   min-width: 1.6em;
   text-align: left;
 }
-.ampm:empty { display: none; }
+.ampm:empty {
+  display: none;
+}
 
 /*  META ROW */
 .meta {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;    
   align-items: center;
   gap: 12px;
   padding: 20px 0 28px;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
 }
-.meta .label { color: var(--muted); }
-.meta .info { text-align: center; line-height: 1.6; }
-.meta .info .sub { color: var(--muted); }
-.toggle-cell { display: flex; justify-content: flex-end; }
 
-.segmented { display: inline-flex; background: var(--surface); padding: 3px; border-radius: 999px; }
+.date {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface);
+  padding: 3px;
+  border-radius: 999px;
+}
 .segmented button {
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  transition: background .2s, color .2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
-.segmented button.active { background: var(--btn-bg); color: var(--btn-text); }
+.segmented button.active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
 
 /* MOBILE */
 @media (max-width: 640px) {
   .meta { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-  .toggle-cell { justify-content: center; }
 }
+  /* .toggle-cell {
+    justify-content: center;
+  } */
